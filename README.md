@@ -2,7 +2,7 @@
 
 Pokopia 啃果虫苹果屋的逐层建造教程网页。
 
-**网页地址：** https://daisukez665.github.io/Applin-apple-house/
+**网页地址：** https://daisukez665.github.io/Pokopia-Applin-apple-house/
 
 ## 功能
 
