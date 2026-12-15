@@ -1,5 +1,9 @@
 # 啃果虫苹果屋建造教程
 
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fdaisukez665.github.io%2FPokopia-Applin-apple-house%2F&label=website)](https://daisukez665.github.io/Pokopia-Applin-apple-house/)
+[![pages-build-deployment](https://github.com/Daisukez665/Pokopia-Applin-apple-house/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/Daisukez665/Pokopia-Applin-apple-house/actions/workflows/pages/pages-build-deployment)
+[![Last commit](https://img.shields.io/github/last-commit/Daisukez665/Pokopia-Applin-apple-house)](https://github.com/Daisukez665/Pokopia-Applin-apple-house/commits/main)
+
 Pokopia 啃果虫苹果屋的逐层建造教程网页。
 
 **网页地址：** https://daisukez665.github.io/Pokopia-Applin-apple-house/
