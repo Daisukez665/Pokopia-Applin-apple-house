@@ -2,72 +2,100 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Pokopia 万圣节南瓜屋分层建造教程，含立体预览、逐层格子图和材料统计。">
-<title>万圣节南瓜屋 · 建造教程</title>
+<meta name="description" content="Pokopia 啃果虫苹果屋分层建造教程，含逐层格子图、材料统计和娃娃屋模式。">
+<title>啃果虫苹果屋 建造教程</title>
 <style>
-:root{--bg:#ffffff;--card:#f5f5f2;--line:#e2e1db;--txt:#24252a;--mut:#6b6e76;--acc:#5aa83a}
+:root{--bg:#ffffff;--card:#f5f5f2;--line:#e2e1db;--txt:#24252a;--mut:#6b6e76;--R:#e23b3b;--O:#f39a3c;--G:#8fd16a;--K:#2b2d33;--acc:#5aa83a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 -apple-system,"PingFang SC","Noto Sans SC",sans-serif;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:560px;margin:0 auto;padding:14px 12px 40px}
 h1{font-size:20px;margin:4px 0 2px}.sub{color:var(--mut);font-size:13px;margin-bottom:12px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.lang{flex:none;margin-top:4px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:14px}
-.models{display:flex;gap:8px;margin:10px 0}.models a{flex:1;text-align:center;padding:10px 0;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--mut);text-decoration:none;font-weight:600}
-.models a.on{background:#e3f2d9;border-color:#8cc56c;color:#2f5d1d}
 .tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{flex:1;padding:9px 0;white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:10px;font-size:14px}
 .tabs button.on{color:#ffffff;background:var(--acc);border-color:var(--acc);font-weight:600}
 .card{background:var(--card);border-radius:14px;padding:12px;margin-bottom:12px}
-h2{font-size:16px;margin:0 0 6px}
 .nav{display:flex;align-items:center;gap:8px}.nav button{width:56px;height:48px;border-radius:12px;border:0;background:#e8e7e1;color:var(--txt);font-size:22px}
 .lvl{flex:1;text-align:center}.lvl b{font-size:28px}.lvl small{display:block;color:var(--mut);font-size:12px}
 .counts{display:flex;gap:12px;justify-content:center;margin:8px 0 4px;font-size:14px;flex-wrap:wrap}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
-.grid{display:grid;grid-template-columns:repeat(25,1fr);gap:1px;background:#d3d2cb;padding:1px;border-radius:6px;margin:8px auto 0;width:100%;aspect-ratio:1;touch-action:manipulation}
-.c{background:#ffffff}.c.v5{box-shadow:inset 1px 0 0 #9e9d96}.c.h5{box-shadow:inset 0 1px 0 #9e9d96}.c.v5.h5{box-shadow:inset 1px 1px 0 #9e9d96}
-.c.ctr{background:#f0efe9}.c.ghost{background:rgba(0,0,0,.13)}.c.done{opacity:.28}
-.door{background:repeating-linear-gradient(45deg,#9e9d96 0 2px,#ffffff 2px 5px)!important}
-.opts{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}.opts label{display:flex;align-items:center;gap:5px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.grid{display:grid;gap:1px;background:#d3d2cb;padding:1px;border-radius:6px;margin:8px auto 0;touch-action:manipulation;width:100%;aspect-ratio:1}
+.c{background:#ffffff;position:relative}
+.c.v5{box-shadow:inset 1px 0 0 #9e9d96}.c.h5{box-shadow:inset 0 1px 0 #9e9d96}.c.v5.h5{box-shadow:inset 1px 1px 0 #9e9d96}
+.c.ctr{background:#f0efe9}
+.c.R{background:var(--R)}.c.O{background:var(--O)}.c.G{background:var(--G)}.c.K{background:#3a3c42;outline:1px solid #222}
+.c.F{background:#d9c7a3}
+.c.cutR{background:rgba(226,59,59,.16)}.c.cutO{background:rgba(243,154,60,.16)}
+.seg{display:flex;gap:6px;margin-top:8px}.seg button{flex:1;padding:8px 0;border-radius:10px;border:1px solid var(--line);background:#f0efea;color:var(--mut);font-size:13px}
+.seg button.on{background:#e3f2d9;color:#2f5d1d;border-color:#8cc56c}
+select{background:#ffffff;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:5px 6px;font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px}
+.c.ghost{background:rgba(0,0,0,.13)}
+.c.done{opacity:.28}
+.opts{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.opts label{display:flex;align-items:center;gap:5px}
 .bar{height:8px;background:#e6e5df;border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
-.btn{display:block;width:100%;padding:11px;border:0;border-radius:12px;background:#ecebe5;color:var(--txt);font-size:15px;margin-top:10px}.btn.ok{background:var(--acc);color:#ffffff;font-weight:600}
+.btn{display:block;width:100%;padding:11px;border:0;border-radius:12px;background:#ecebe5;color:var(--txt);font-size:15px;margin-top:10px}
+.btn.ok{background:var(--acc);color:#ffffff;font-weight:600}
 .dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.dots span{width:30px;height:26px;border-radius:7px;background:#ecebe5;font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--mut)}
 .dots span.d{background:#dcefcf;color:#2f5d1d}.dots span.cur{outline:2px solid var(--acc)}
-.seg{display:flex;gap:6px;margin-top:8px}.seg button{flex:1;padding:8px 0;border-radius:10px;border:1px solid var(--line);background:#f0efea;color:var(--mut);font-size:13px}.seg button.on{background:#e3f2d9;color:#2f5d1d;border-color:#8cc56c}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 4px;border-bottom:1px solid var(--line)}td.n{text-align:right;font-variant-numeric:tabular-nums}
-ul,ol{padding-left:20px;margin:6px 0}p,li{color:#3a3b40}li{margin:3px 0}.note{font-size:13px;color:var(--mut)}
-canvas{width:100%;display:block;border-radius:10px;background:#eceae4}
-html[lang=en] .zh,html[lang=zh-CN] .en{display:none!important}
+p,li{color:#3a3b40}ul{padding-left:18px;margin:6px 0}.note{font-size:13px;color:var(--mut)}
+h2{font-size:16px;margin:0 0 6px}
+html[lang=en] .zh,html[lang=en] .zh-b,html[lang=zh-CN] .en,html[lang=zh-CN] .en-b{display:none!important}
 </style></head><body><div class="wrap">
-<div class="top"><div><h1><span class="zh">万圣节南瓜屋 · 建造教程</span><span class="en">Halloween Pumpkin House · Build Guide</span></h1>
-<div class="sub" id="msub"></div></div><button class="lang" id="lang">EN</button></div>
-
-<div class="tabs"><button data-t="intro" class="on"><span class="zh">教程</span><span class="en">Guide</span></button><button data-t="body"><span class="zh">分层图</span><span class="en">Layers</span></button><button data-t="mat"><span class="zh">材料</span><span class="en">Blocks</span></button></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+<h1><span class="zh">啃果虫苹果屋 · 建造教程</span><span class="en">Applin Apple House · Build Guide</span></h1>
+<button id="lang" style="flex:none;margin-top:4px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:14px">EN</button>
+</div>
+<div class="sub"><span class="zh">果身 25×25，共 21 层。逐层格子图、材料统计、娃娃屋模式。</span><span class="en">Body 25×25, 21 layers. Layer grids, block counts and a dollhouse mode.</span></div>
+<div class="tabs"><button data-t="intro" class="on"><span class="zh">教程</span><span class="en">Guide</span></button><button data-t="body"><span class="zh">果身分层</span><span class="en">Layers</span></button><button data-t="leaf"><span class="zh">叶子</span><span class="en">Leaf</span></button><button data-t="mat"><span class="zh">材料</span><span class="en">Blocks</span></button></div>
 
 <section id="intro">
-<div class="card"><canvas id="cv" width="900" height="820"></canvas>
-<div class="seg"><button id="rotL">⟲</button><button id="rotR">⟳</button><button id="flatBtn"></button><button id="cutBtn"></button></div></div>
-<div class="card"><h2><span class="zh">建前须知</span><span class="en">Before you start</span></h2><ul id="introL"></ul></div>
-<div class="card"><h2><span class="zh">步骤</span><span class="en">Steps</span></h2><ol>
-<li class="zh"><b>备料</b>：先看“材料”页，按数量多备一些。</li><li class="en"><b>Gather blocks</b>: Check the Blocks tab and get a few extra.</li>
-<li class="zh"><b>定中心</b>：先在地上找好中心格，再从中心往外数。中心那一行一列在图上颜色略浅。</li><li class="en"><b>Find the centre</b>: Mark the centre cell on the ground first, then count outward. The centre row and column are slightly lighter on the grids.</li>
-<li class="zh"><b>逐层搭</b>：在“分层图”页一层一层看。浅灰格是下面一层的位置，用来对齐。放好一块可以点一下做标记。</li><li class="en"><b>Build layer by layer</b>: Go through the Layers tab. Light grey cells show the layer below. Tap a cell to mark it as placed.</li>
-<li class="zh"><b>留门</b>：斜线格是门，不用放。</li><li class="en"><b>Leave the door</b>: Hatched cells are the door. Do not place anything there.</li>
-<li class="zh"><b>装饰</b>：最后按喜好摆家具和装饰。</li><li class="en"><b>Decorate</b>: Add furniture and decorations to finish.</li>
+<div class="card zh-b"><h2>建前须知</h2><ul>
+<li>果身占地 25×25，共 21 层，从下往上一层一层搭。</li>
+<li>材料是简约地板，按图染成红、橙、黄绿、黑四种颜色。</li>
+<li>叶子有两种做法：正向的整体高 34，斜 45° 的整体高 36。本页只有正向叶子的逐格图。</li>
+<li>图纸只画了外壳。层和层之间会有缝，要自己补。</li>
+</ul></div>
+<div class="card en-b"><h2>Before you start</h2><ul>
+<li>The body takes up 25×25 and has 21 layers. Build from the bottom up, one layer at a time.</li>
+<li>All blocks are simple floor blocks, dyed red, orange, yellow green and black.</li>
+<li>There are two leaf styles. The upright leaf makes the house 34 tall. The 45° slanted leaf makes it 36 tall. This page only has grids for the upright leaf.</li>
+<li>The blueprint only shows the outer shell. There will be gaps between layers that you need to fill.</li>
+</ul></div>
+<div class="card zh-b"><h2>步骤</h2><ol style="padding-left:20px;margin:6px 0">
+<li><b>备料</b>：先看“材料”页，按数量多备一些，补缝也要用。</li>
+<li><b>定中心</b>：第 1 层是实心底座。先找好中心格，再从中心往外数。</li>
+<li><b>逐层搭果身</b>：在“果身分层”页一层一层看。浅灰格是下面一层的位置，用来对齐。放好一块可以点一下做标记。</li>
+<li><b>补缝</b>：每搭几层就检查一次，把层间的缝补上。</li>
+<li><b>装叶子</b>：叶子 1 格厚，立在果身顶部中心那一排。</li>
+<li><b>点睛</b>：眼睛高光可以用木转角柱或铁转角柱染白，也可以用贴墙开关。</li>
 </ol></div>
-<div class="card"><h2><span class="zh">装饰建议</span><span class="en">Decoration ideas</span></h2><ul id="decoL"></ul></div>
+<div class="card en-b"><h2>Steps</h2><ol style="padding-left:20px;margin:6px 0">
+<li><b>Gather blocks</b>: Check the Blocks tab and get a few extra. You will need them for filling gaps.</li>
+<li><b>Find the centre</b>: Layer 1 is a solid base. Mark the centre cell first, then count outward from it.</li>
+<li><b>Build the body</b>: Go through the Layers tab one layer at a time. Light grey cells show the layer below, to help you line things up. Tap a cell to mark it as placed.</li>
+<li><b>Fill gaps</b>: Every few layers, check for gaps between layers and fill them.</li>
+<li><b>Add the leaf</b>: The leaf is one block thick. It stands on the centre row at the top of the body.</li>
+<li><b>Finish the eyes</b>: For eye highlights, dye a wooden or iron corner post white, or use a wall switch.</li>
+</ol></div>
+<div class="card zh-b"><h2>娃娃屋玩法</h2><p style="margin:0">在“果身分层”页打开娃娃屋模式，可以切掉四分之一，看到里面。还能选一层加楼板。材料数会自动重算。切开以后内壁和切口都看得到，那里的缝也要补。</p></div>
+<div class="card en-b"><h2>Dollhouse mode</h2><p style="margin:0">Turn on dollhouse mode in the Layers tab to cut away one quarter and see inside. You can also add a floor on one layer. Block counts update automatically. Once it is open, the inner walls and cut edges are visible, so fill the gaps there too.</p></div>
+<div class="card"><h2><span class="zh">来云岛参观</span><span class="en">Visit the cloud island</span></h2><p style="margin:0"><span class="zh">云岛地址：</span><span class="en">Address: </span><b style="font-size:17px;letter-spacing:1px">D5VBY4X7</b><br><span class="zh">用“神秘的护目镜”访问。苹果屋在云岛地图的右下角（东南方）。</span><span class="en">Visit with the Mysterious Goggles. The apple house is in the southeast corner of the map.</span></p></div>
+<div class="card"><h2><span class="zh">原作者</span><span class="en">Original design</span></h2><p style="margin:0"><span class="zh">图纸来自小红书 <a href="https://www.xiaohongshu.com/discovery/item/6afb17d6000000002b03d339" style="color:var(--acc)">嘉美尤</a> 的分享《pokopia｜啃果虫图纸分享》。</span><span class="en">The blueprint was shared by <a href="https://www.xiaohongshu.com/discovery/item/6afb17d6000000002b03d339" style="color:var(--acc)">嘉美尤</a> on Xiaohongshu.</span></p></div>
 <div class="card note"><span class="zh">进度和标记只存在你自己的浏览器里，换设备不会同步。</span><span class="en">Your progress is saved only in this browser. It does not sync across devices.</span></div>
 </section>
 
 <section id="body" hidden>
 <div class="card">
- <div class="row"><b><span class="zh">娃娃屋模式（切掉四分之一）</span><span class="en">Dollhouse mode (cut away one quarter)</span></b><input type="checkbox" id="dh" style="width:22px;height:22px"></div>
+ <div class="row" style="margin-top:0"><b><span class="zh">娃娃屋模式（切掉四分之一）</span><span class="en">Dollhouse mode (cut away one quarter)</span></b><input type="checkbox" id="dh" style="width:22px;height:22px"></div>
  <div id="dhopt" hidden>
   <div class="note" style="margin-top:6px"><span class="zh">切掉哪一角（俯视图方向）：</span><span class="en">Corner to cut (top view):</span></div>
-  <div class="seg" id="quad"><button data-q="0"><span class="zh">左上</span><span class="en">Top left</span></button><button data-q="1"><span class="zh">右上</span><span class="en">Top right</span></button><button data-q="2"><span class="zh">左下</span><span class="en">Bottom left</span></button><button data-q="3"><span class="zh">右下</span><span class="en">Bottom right</span></button></div>
-  <div class="note" style="margin-top:6px"><span class="zh">中心那一排和那一列保留。切掉的格子淡色显示，不用放。</span><span class="en">The centre row and column are kept. Cut cells are shown faded and do not need to be placed.</span></div>
+  <div class="seg" id="quad"><button data-q="0"><span class="zh">左上</span><span class="en">Top left</span></button><button data-q="1"><span class="zh">右上</span><span class="en">Top right</span></button><button data-q="2"><span class="zh">左下</span><span class="en">Bottom left</span></button><button data-q="3" class="on"><span class="zh">右下</span><span class="en">Bottom right</span></button></div>
+  <div class="row"><span><span class="zh">加一层楼板</span><span class="en">Add a floor</span></span><select id="fl"></select></div>
+  <div class="note" style="margin-top:6px"><span class="zh">中心那一排和那一列保留，叶子不受影响。切掉的格子淡色显示，不用放。楼板（米色）是那一层圈内的所有空格，颜色和方块自己定。</span><span class="en">The centre row and column are kept, so the leaf is not affected. Cut cells are shown faded and do not need to be placed. The floor (beige) fills every empty cell inside the ring on that layer. Choose any block and colour you like.</span></div>
  </div>
 </div>
 <div class="card">
- <div class="nav"><button id="prev">‹</button><div class="lvl"><span class="en">Layer </span><b id="ln">1</b> / <span id="lt"></span><span class="zh"> 层</span><small id="lhint"></small></div><button id="next">›</button></div>
+ <div class="nav"><button id="prev">‹</button><div class="lvl"><span class="en"><span class="zh"></span><span class="en">Layer </span></span><b id="ln">1</b> / 21<span class="zh"> 层</span><small id="lhint"></small></div><button id="next">›</button></div>
  <div class="counts" id="cnt"></div>
  <div class="grid" id="g"></div>
  <div class="opts"><label><input type="checkbox" id="gh" checked><span class="zh">显示下面一层虚影</span><span class="en">Show layer below</span></label><label><input type="checkbox" id="hid"><span class="zh">隐藏已放的格</span><span class="en">Hide placed cells</span></label></div>
@@ -75,107 +103,120 @@ html[lang=en] .zh,html[lang=zh-CN] .en{display:none!important}
  <button class="btn" id="clr"><span class="zh">清除本层标记</span><span class="en">Clear marks on this layer</span></button>
 </div>
 <div class="card"><h2><span class="zh">总进度</span><span class="en">Progress</span> <span id="pp" class="note"></span></h2><div class="bar"><i id="pb"></i></div><div class="dots" id="dots"></div></div>
-<div class="card note"><span class="zh">深色粗线每 5 格一条，中心十字略浅。斜线格是门，不用放。</span><span class="en">Thick lines mark every 5 cells. The centre row and column are lighter. Hatched cells are the door, leave them empty.</span></div>
+<div class="card note"><span class="zh">深色粗线每 5 格一条，中心十字格颜色略浅，方便从中心往外数。虚影是下面一层的位置，用来对齐。</span><span class="en">Thick lines mark every 5 cells. The centre row and column are slightly lighter, so you can count from the centre. Ghost cells show the layer below for alignment.</span></div>
+</section>
+
+<section id="leaf" hidden>
+<div class="card">
+ <h2><span class="zh">正向叶子：正面图</span><span class="en">Upright leaf: front view</span></h2>
+ <div class="counts"><span><i class="sw" style="background:var(--G)"></i><span class="zh">黄绿</span><span class="en">Yellow green</span> 156</span><span><i class="sw" style="background:#3a3c42"></i><span class="zh">黑（眼睛）</span><span class="en">Black (eyes)</span> 4</span></div>
+ <div class="grid" id="lg"></div>
+ <p class="note"><span class="zh">这是从正面看的样子，厚度只有 1 格，立在果身中心那一排上。叶子 15 格高，正向做法整体高 34，所以最下面一行（3 格）落在第 20 层。具体对位以原图第 14 页的俯视衔接图为准。</span><span class="en">This is the view from the front. The leaf is one block thick and stands on the centre row of the body. It is 15 blocks tall, and the upright version is 34 tall overall, so its bottom row (3 blocks) sits on layer 20. Check page 14 of the original blueprint for exact placement.</span></p>
+</div>
+<div class="card note"><span class="zh">斜 45° 做法（整体高 36）是 12 根斜排的柱子，高度各不相同，要补缝。原图里没有逐格图，这里没做，请看原图第 11 到 13 页。</span><span class="en">The 45° slanted version (36 tall) uses 12 columns set on a diagonal, each a different height, with gaps to fill. The original has no cell grids for it, so it is not included here. See pages 11 to 13 of the original blueprint.</span></div>
 </section>
 
 <section id="mat" hidden>
-<div class="card"><h2><span class="zh">方块用量</span><span class="en">Blocks needed</span></h2><table id="mt"></table>
-<p class="note" id="mtot"></p></div>
-<div class="card note"><span class="zh">颜色只是建议。除了玻璃窗和楼板，都按简约地板染色来算，可以换成任何方块。</span><span class="en">Colours are suggestions. Apart from glass and floors, counts assume dyed simple floor blocks, but any block works.</span></div>
+<div class="card"><h2><span class="zh">方块用量（只算图纸上的外壳）</span><span class="en">Blocks needed (outer shell only)</span></h2>
+<table>
+<tr><td><i class="sw" style="background:var(--R)"></i><span class="zh">简约地板 · 染红</span><span class="en">Simple floor · red</span></td><td class="n" id="tR">1565</td></tr>
+<tr><td><i class="sw" style="background:var(--O)"></i><span class="zh">简约地板 · 染橙</span><span class="en">Simple floor · orange</span></td><td class="n" id="tO">385</td></tr>
+<tr><td><i class="sw" style="background:var(--G)"></i><span class="zh">简约地板 · 染黄绿（正向叶子）</span><span class="en">Simple floor · yellow green (upright leaf)</span></td><td class="n">156</td></tr>
+<tr><td><i class="sw" style="background:#3a3c42"></i><span class="zh">简约地板 · 染黑（眼睛）</span><span class="en">Simple floor · black (eyes)</span></td><td class="n">4</td></tr>
+<tr id="trF" hidden><td><i class="sw" style="background:#d9c7a3"></i><span class="zh">楼板（自选方块）</span><span class="en">Floor (any block)</span></td><td class="n" id="tF">0</td></tr>
+</table>
+<p class="note"><span id="tT"></span><span class="zh">补缝用的方块另算，建议多备一些。</span><span class="en">Blocks for filling gaps are not included, so get some extra.</span></p></div>
+<div class="card zh-b"><h2>作者提醒</h2><ul>
+<li>图纸没有严格填充。按图摆完，层与层之间会有缝，要自己补。可以用同色方块，也可以用废料方块（边角可能有小瑕疵）。</li>
+<li>斜叶子的缝用贴墙的透明无框玻璃窗补，两面都要补。作者用的是染黑玻璃窗。</li>
+<li>眼睛高光：木转角柱或铁转角柱染白，或者用贴墙开关。</li>
+<li>娃娃屋版里面会被看到，所以层间的缝在切口和内壁也要补，外壳只有 1 格厚，切面会比较薄。</li>
+<li>果身顶部原本还有一种颜色，作者统一做成了红色。</li>
+</ul></div>
+<div class="card en-b"><h2>Tips from the designer</h2><ul>
+<li>The blueprint is not fully filled. After building, there will be gaps between layers. Fill them with blocks of the same colour, or with scrap blocks (the corners may look slightly off).</li>
+<li>For the slanted leaf, fill gaps with frameless clear glass windows placed against the wall, on both sides. The designer used black dyed glass windows.</li>
+<li>Eye highlights: dye a wooden or iron corner post white, or use a wall switch.</li>
+<li>In dollhouse mode the inside is visible, so fill the gaps on the cut edges and inner walls too. The shell is only one block thick, so the cut edge looks thin.</li>
+<li>The top of the body originally had one more colour. The designer made it all red.</li>
+</ul></div>
 </section>
-<footer class="note" style="text-align:center;margin-top:18px"><span class="zh">原创设计。Pokémon 及相关名称归其各自权利人所有，本页为非官方粉丝作品。</span><span class="en">Original designs. Pokémon and related names belong to their respective owners. This is an unofficial fan project.</span></footer>
+<footer class="note" style="text-align:center;margin-top:18px"><span class="zh">原设计：小红书 <a href="https://www.xiaohongshu.com/discovery/item/6afb17d6000000002b03d339" style="color:var(--acc)">嘉美尤</a>。本页按原图纸整理成逐格图，仅供玩家参考。<br>Pokémon 及相关名称归其各自权利人所有，本页为非官方粉丝作品。</span><span class="en">Original design by <a href="https://www.xiaohongshu.com/discovery/item/6afb17d6000000002b03d339" style="color:var(--acc)">嘉美尤</a> on Xiaohongshu. This page turns the blueprint into cell grids for players.<br>Pokémon and related names belong to their respective owners. This is an unofficial fan project.</span></footer>
 </div>
 <script>
-const MODELS={"pumpkin":{"data":[[".........................",".........................",".........................",".........................",".........OOODOOO.........",".......OOOOODOOOOO.......",".......DOOOODOOOOD.......",".....ODDDOOODOOODDDO.....",".....OODDDOODOODDDOO.....","....OOOODDDODODDDOOOO....","....OOOOODDDDDDDOOOOO....","....OOOOOODDDDDOOOOOO....","....DDDDDDDDDDDDDDDDD....","....OOOOOODDDDDOOOOOO....","....OOOOODDDDDDDOOOOO....","....OOOODDDODODDDOOOO....",".....OODDDOODOODDDOO.....",".....ODDDOOODOOODDDO.....",".......DOOOODOOOOD.......",".......OOOOODOOOOO.......",".........OOODOOO.........",".........................",".........................",".........................","........................."],[".........................",".........................",".........................",".........................",".........OO___OO.........",".......OO.......OO.......",".......D.........D.......",".....OD...........DO.....",".....O.............O.....","....O...............O....","....O...............O....","....O...............O....","....D...............D....","....O...............O....","....O...............O....","....O...............O....",".....O.............O.....",".....OD...........DO.....",".......D.........D.......",".......OO.......OO.......",".........OOODOOO.........",".........................",".........................",".........................","........................."],[".........................",".........................","..........._._...........","........OOO___OOO........","......OOO.......OOO......","......D...........D......","....ODD...........DDO....","....O...............O....","...OO...............OO...","...O.................O...","...O.................O...","..OO.................OO..","...D.................D...","..OO.................OO..","...O.................O...","...O.................O...","...OO...............OO...","....O...............O....","....ODD...........DDO....","......D...........D......","......OOO.......OOO......","........OOOODOOOO........","...........O.O...........",".........................","........................."],[".........................","..........._._...........","........OOO._.OOO........","......OO.........OO......","......O...........O......",".....D.............D.....","...OO...............OO...","...O.................O...","..O...................O..","..O...................O..","..O...................O..",".O.....................O.","..D...................D..",".O.....................O.","..O...................O..","..O...................O..","..O...................O..","...O.................O...","...OO...............OO...",".....D.............D.....","......O...........O......","......OO.........OO......","........OYO.Y.OYO........","...........Y.Y...........","........................."],[".........................","........OOO_._OOO........","......OO...._....OO......",".....O.............O.....",".....D.............D.....","...OD...............DO...","..O...................O..","..O...................O..",".O.....................O.",".O.....................O.",".O.....................O.",".O.....................O.","..D...................D..",".O.....................O.",".O.....................O.",".O.....................O.",".O.....................O.","..O...................O..","..O...................O..","...OD...............DO...",".....D.............D.....",".....O.............O.....","......OY....D....YO......","........OYYY.YYYO........","........................."],["..........OO.OO..........",".......OOO..D..OOO.......",".....OO...........OO.....",".....O.............O.....","....D...............D....","..OO.................OO..","..O...................O..",".O.....................O.",".O.....................O.",".O.....................O.","O.......................O","O.......................O",".D.....................D.","O.......................O","O.......................O",".O.....................O.",".O.....................O.",".O.....................O.","..O...................O..","..OO.................OO..","....D...............D....",".....O.............O.....",".....OO...........OO.....",".......YYY..Y..YYY.......","..........OY.YO.........."],[".........OOO.OOO.........",".......OO...D...OO.......",".....OO...........OO.....",".....O.............O.....","....D...............D....","..OO.................OO..","..O...................O..",".O.....................O.",".O.....................O.","O.......................O","O.......................O","O.......................O",".D.....................D.","O.......................O","O.......................O","O.......................O",".O.....................O.",".O.....................O.","..O...................O..","..OO.................OO..","....D...............D....",".....O.............O.....",".....OO...........OO.....",".......YO...D...OY.......",".........OOO.OOO........."],[".........OOO.OOO.........","......OOO...D...OOO......",".....O.............O.....",".....O.............O.....","....D...............D....","..OO.................OO..",".O.....................O.",".O.....................O.",".O.....................O.","O.......................O","O.......................O","O.......................O",".D.....................D.","O.......................O","O.......................O","O.......................O",".O.....................O.",".O.....................O.",".O.....................O.","..OO.................OO..","....D...............D....",".....O.............O.....",".....O.............O.....","......OOO...Y...OOO......",".........OOY.YOO........."],[".........OOO.OOO.........","......OOO...D...OOO......",".....O.............O.....",".....O.............O.....","....D...............D....","..OO.................OO..",".O.....................O.",".O.....................O.",".O.....................O.","O.......................O","O.......................O","O.......................O",".D.....................D.","O.......................O","O.......................O","O.......................O",".O.....................O.",".O.....................O.",".O.....................O.","..OO.................OO..","....D...............D....",".....O.............O.....",".....O.............O.....","......OOO...Y...OOO......",".........OOO.OOO........."],["..........OO.OO..........",".......OOO..D..OOO.......",".....OO...........OO.....",".....O.............O.....","....D...............D....","..OO.................OO..","..O...................O..",".O.....................O.",".O.....................O.",".O.....................O.","O.......................O","O.......................O",".D.....................D.","O.......................O","O.......................O",".O.....................O.",".O.....................O.",".O.....................O.","..O...................O..","..OO.................OO..","....D...............D....",".....O.............O.....",".....OY...........YO.....",".......YYY..D..YYY.......","..........YO.OY.........."],[".........................","........OOOODOOOO........","......OO.........OO......",".....O.............O.....",".....D.............D.....","...OD...............DO...","..O...................O..","..O...................O..",".O.....................O.",".O.....................O.",".O.....................O.",".O.....................O.",".D.....................D.",".O.....................O.",".O.....................O.",".O.....................O.",".O.....................O.","..O...................O..","..O...................O..","...OD...............DO...",".....D.............D.....",".....O.............O.....","......OY.........YO......","........YYOODOOYY........","........................."],[".........................","..........OO.OO..........",".......OOO..D..OOO.......","......O...........O......","......O...........O......",".....D.............D.....","...OO...............OO...","..O...................O..","..O...................O..","..O...................O..",".O.....................O.",".O.....................O.","..D...................D..",".O.....................O.",".O.....................O.","..O...................O..","..O...................O..","..O...................O..","...OO...............OO...",".....D.............D.....","......O...........O......","......O...........O......",".......OYO..D..OYO.......","..........OO.OO..........","........................."],[".........................",".........................","..........OO.OO..........",".......OOOO.D.OOOO.......","......OO.........OO......","......D...........D......","....OD.............DO....","...OO...............OO...","...O.................O...","...O.................O...","..OO.................OO..","..O...................O..","...D.................D...","..O...................O..","..OO.................OO..","...O.................O...","...O.................O...","...OO...............OO...","....OD.............DO....","......D...........D......","......OO.........OO......",".......OOOO.D.OOOO.......","..........OO.OO..........",".........................","........................."],[".........................",".........................",".........................","...........O.O...........","........OOOODOOOO........",".......OOO..D..OOO.......","......DD.........DD......",".....ODD.........DDO.....","....OO.............OO....","....OO.............OO....","....O...............O....","...OO...............OO...","....DD.............DD....","...OO...............OO...","....O...............O....","....OO.............OO....","....OO.............OO....",".....ODD.........DDO.....","......DD.........DD......",".......OOO..D..OOO.......","........OOOODOOOO........","...........O.O...........",".........................",".........................","........................."],[".........................",".........................",".........................",".........................",".........................","..........OO.OO..........","........OOOODOOOO........","........DOOODOOOD........","......ODDD.....DDDO......","......OOD.......DOO......",".....OOO.........OOO.....",".....OOO.........OOO.....","......DD.........DD......",".....OOO.........OOO.....",".....OOO.........OOO.....","......OOD.......DOO......","......ODDD.....DDDO......","........DOOODOOOD........","........OOOODOOOO........","..........OO.OO..........",".........................",".........................",".........................",".........................","........................."],[".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................","..........OODOO..........",".........DDODODD.........","........ODDDDDDDO........","........OODDDDDOO........","........DDDDDDDDD........","........OODDDDDOO........","........ODDDDDDDO........",".........DDODODD.........","..........OODOO..........",".........................",".........................",".........................",".........................",".........................",".........................",".........................","........................."],[".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................","........................."],[".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................","............SS...........","............SSL..........","..............L..........",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................","........................."],[".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................","............SS...........","............SS.L.........","...............L.........",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................","........................."],[".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................","............SS...........","............SS...........",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................","........................."],[".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".............SS..........",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................",".........................","........................."]],"cut":false,"name":["万圣节南瓜屋","Halloween Pumpkin House"],"sub":["占地 25×25，共 21 层。","25×25 footprint, 21 layers."],"pal":{"O":["#f0801e","染橙","Orange"],"D":["#c45816","染深橙（棱线）","Dark orange (ribs)"],"Y":["#ffd646","黄色玻璃窗（脸）","Yellow glass window (face)"],"S":["#6e4e28","染棕（瓜蒂）","Brown (stem)"],"L":["#6eb446","染绿（叶子）","Green (leaf)"],"_":["door","留空（门）","Leave empty (door)"]},"intro_zh":["南瓜身占地 25×25，高 17 层，加上瓜蒂一共 21 层。","外壳已经是密封的，层与层之间不会漏缝，按图摆就行。","正面是南瓜灯的脸。眼睛、鼻子和嘴用黄色玻璃窗，里面放灯，晚上会透光。也可以直接留空。","门开在背面正中，3 格宽 4 格高（图上的斜线格，不用放）。","深橙色是南瓜的棱线，一共 8 条。","颜色只是建议，可以按游戏里有的染料调整。"],"intro_en":["The pumpkin is 25×25 and 17 layers tall. With the stem it is 21 layers.","The shell is sealed, so there are no gaps between layers. Just follow the grids.","The front is a jack o’ lantern face. Use yellow glass windows for the eyes, nose and mouth, and put lights inside so they glow at night. You can also leave them open.","The door is at the centre of the back, 3 wide and 4 tall (hatched cells, leave them empty).","The dark orange cells are the 8 ribs of the pumpkin.","Colours are suggestions. Swap them for any dyes you have in the game."],"deco_zh":["门口放几个小南瓜灯和稻草堆。","周围插几根枯树枝、挂蜘蛛网。","屋顶可以加一顶女巫帽：用黑色方块在瓜蒂旁边叠一个尖帽子。"],"deco_en":["Put a few small pumpkin lanterns and hay bales by the door.","Add bare branches and cobwebs around it.","Try a witch hat on top: stack black blocks into a pointed hat beside the stem."]}};
-const N=25,C=12;
 let LANG='zh';
-try{LANG=localStorage.getItem('fest_lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en')}catch(e){LANG=(navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en'}
-const T=(zh,en)=>LANG=='en'?en:zh;
-let M='pumpkin',cur=0,st,rot=0,flat=false;
-function load(){let s={};try{s=JSON.parse(localStorage.getItem('fest_'+M)||'{}')}catch(e){}
- s.marks=s.marks||{};s.done=s.done||{};if(s.dh==null)s.dh=MODELS[M].cut;if(s.q==null)s.q=3;if(s.cur==null)s.cur=0;return s}
-function save(){try{localStorage.setItem('fest_'+M,JSON.stringify(st))}catch(e){}}
-const B=()=>MODELS[M].data, NL=()=>B().length;
-function isCut(z,r,c){if(!st.dh)return false;const D=MODELS[M].data;// keep star/stem above body untouched? cut whole height except cells outside N
- const q=st.q,top=r<C,bot=r>C,lef=c<C,rig=c>C;return (q==0&&top&&lef)||(q==1&&top&&rig)||(q==2&&bot&&lef)||(q==3&&bot&&rig)}
-function eff(z,r,c){const ch=B()[z][r][c];if(ch=='.')return '.';if(isCut(z,r,c))return '.';return ch}
-const g=document.getElementById('g'),cells=[];
-for(let r=0;r<N;r++)for(let c=0;c<N;c++){const d=document.createElement('div');d.onclick=()=>tap(r,c);g.appendChild(d);cells.push(d)}
-function tap(r,c){const e=eff(cur,r,c);if(e=='.'||e=='_')return;const m=st.marks[cur]=st.marks[cur]||{};const k=r*N+c;if(m[k])delete m[k];else m[k]=1;save();draw()}
-function col(ch){return MODELS[M].pal[ch][0]}
-function light(h){if(h[0]!='#')return false;const n=parseInt(h.slice(1),16);return ((n>>16&255)*.3+(n>>8&255)*.59+(n&255)*.11)>215}
+try{LANG=localStorage.getItem('applin_lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en')}catch(e){LANG=(navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en'}
+function T(zh,en){return LANG=='en'?en:zh}
+function applyLang(){document.documentElement.lang=LANG=='en'?'en':'zh-CN';document.getElementById('lang').textContent=LANG=='en'?'中文':'EN';document.title=T('啃果虫苹果屋 建造教程','Applin Apple House Build Guide')}
+applyLang();
+const B=[[".........................",".........................",".........................",".........................",".........................",".........................","..........OOOOO..........",".......OOOOOOOOOOO.......",".......OOOOOOOOOOO.......",".......OOOOOOOOOOO.......","......OOOOOOOOOOOOO......","......OOOOOOOOOOOOO......","......OOOOOOOOOOOOO......","......OOOOOOOOOOOOO......","......OOOOOOOOOOOOO......",".......OOOOOOOOOOO.......",".......OOOOOOOOOOO.......",".......OOOOOOOOOOO.......","..........OOOOO..........",".........................",".........................",".........................",".........................",".........................","........................."],[".........................",".........................",".........................",".........................","..........OOOOO..........",".......OOOOOOOOOOO.......","......OOOO.....OOOO......",".....OO...........OO.....",".....OO...........OO.....",".....OO...........OO.....","....OO.............OO....","....OO.............OO....","....OO.............OO....","....OO.............OO....","....OO.............OO....",".....OO...........OO.....",".....OO...........OO.....",".....OO...........OO.....","......OOOO.....OOOO......",".......OOOOOOOOOOO.......","..........OOOOO..........",".........................",".........................",".........................","........................."],[".........................",".........................",".........................","..........OOOOO..........","........OOOOOOOOO........","......OO.........OO......",".....O.............O.....",".....O.............O.....","....O...............O....","....O...............O....","...OO...............OO...","...OO...............OO...","...OO...............OO...","...OO...............OO...","...OO...............OO...","....O...............O....","....O...............O....",".....O.............O.....",".....O.............O.....","......OO.........OO......","........OOOOOOOOO........","..........OOOOO..........",".........................",".........................","........................."],[".........................",".........................",".........................",".........OOOOOOO.........","......OOO.......OOO......",".....O.............O.....","....O...............O....","....O...............O....","....O...............O....","...O.................O...","...O.................O...","...O.................O...","...O.................O...","...O.................O...","...O.................O...","...O.................O...","....O...............O....","....O...............O....","....O...............O....",".....O.............O.....","......OOO.......OOO......",".........OOOOOOO.........",".........................",".........................","........................."],[".........................",".........................",".........RRRRRRR.........",".......OORRRRRRROO.......",".....RO...........OR.....","....R...............R....","....R...............R....","...R.................R...","...R.................R...","..RR.................RR..","..RR.................RR..","..OR.................RO..","..OR.................RO..","..OR.................RO..","..RR.................RR..","..RR.................RR..","...R.................R...","...R.................R...","....R...............R....","....R...............R....",".....RO...........OR.....",".......OORRRRRRROO.......",".........RRRRRRR.........",".........................","........................."],[".........................",".........................","........RRRRRRRRR........","......RO.........OR......",".....R.............R.....","....R...............R....","...R.................R...","...R.................R...","..R...................R..","..R...................R..","..R...................R..","..R...................R..","..O...................O..","..R...................R..","..R...................R..","..R...................R..","..R...................R..","...R.................R...","...R.................R...","....R...............R....",".....R.............R.....","......RO.........OR......","........RRRRRRRRR........",".........................","........................."],[".........................",".........RRRRRRR.........",".......RRRRRRRRRRR.......","......R...........R......","....RR.............RR....","....R...............R....","...R.................R...","..R...................R..","..R...................R..",".RR...................RR.",".RR...................RR.",".RR...................RR.",".RR...................RR.",".RR...................RR.",".RR...................RR.",".RR...................RR.","..R...................R..","..R...................R..","...R.................R...","....R...............R....","....RR.............RR....","......R...........R......",".......RRRRRRRRRRR.......",".........RRRRRRR.........","........................."],[".........................","........RRRRRRRRR........","......RR.........RR......",".....R.............R.....","....R...............R....","...R.................R...","..R...................R..","..R...................R..",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.","..R...................R..","..R...................R..","...R.................R...","....R...............R....",".....R.............R.....","......RR.........RR......","........RRRRRRRRR........","........................."],[".........................","........RRRRRRRRR........",".....RRR.........RRR.....","....RR.............RR....","...RR...............RR...","..RR.................RR..","..R...................R..","..R...................R..",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.","..R...................R..","..R...................R..","..RR.................RR..","...RR...............RR...","....RR.............RR....",".....RRR.........RRR.....","........RRRRRRRRR........","........................."],[".........................",".......RRRRRRRRRRR.......",".....RRR.........RRR.....","....RR.............RR....","...R.................R...","..RR.................RR..","..R...................R..",".RR...................RR.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".RR...................RR.","..R...................R..","..RR.................RR..","...R.................R...","....RR.............RR....",".....RRR.........RRR.....",".......RRRRRRRRRRR.......","........................."],[".........RRRRRRR.........","......RRRRRRRRRRRRR......","....RR.............RR....","...RR...............RR...","..RR.................RR..","..R...................R..",".R.....................R.",".R.....................R.",".R.....................R.","RR.....................RR","RR.....................RR","RR.....................RR","RR.....................RR","RR.....................RR","RR.....................RR","RR.....................RR",".R.....................R.",".R.....................R.",".R.....................R.","..R...................R..","..RR.................RR..","...RR...............RR...","....RR.............RR....","......RRRRRRRRRRRRR......",".........RRRRRRR........."],["........RRRRRRRRR........","......RR.........RR......","....RR.............RR....","...RR...............RR...","..RR.................RR..","..R...................R..",".R.....................R.",".R.....................R.","R.......................R","R.......................R","R.......................R","R.......................R","R.......................R","R.......................R","R.......................R","R.......................R","R.......................R",".R.....................R.",".R.....................R.","..R...................R..","..RR.................RR..","...RR...............RR...","....RR.............RR....","......RR.........RR......","........RRRRRRRRR........"],["........RRRRRRRRR........","......RR.........RR......","....RR.............RR....","...RR...............RR...","..RR.................RR..","..R...................R..",".R.....................R.",".R.....................R.","R.......................R","R.......................R","R.......................R","R.......................R","R.......................R","R.......................R","R.......................R","R.......................R","R.......................R",".R.....................R.",".R.....................R.","..R...................R..","..RR.................RR..","...RR...............RR...","....RR.............RR....","......RR.........RR......","........RRRRRRRRR........"],[".........RRRRRRR.........",".......RRRRRRRRRRR.......",".....RRR.........RRR.....","...RRR.............RRR...","...R.................R...","..RR.................RR..","..R...................R..",".RR...................RR.",".R.....................R.","RR.....................RR","RR.....................RR","RR.....................RR","RR.....................RR","RR.....................RR","RR.....................RR","RR.....................RR",".R.....................R.",".RR...................RR.","..R...................R..","..RR.................RR..","...R.................R...","...RRR.............RRR...",".....RRR.........RRR.....",".......RRRRRRRRRRR.......",".........RRRRRRR........."],[".........................","........RRRRRRRRR........",".....RRR.........RRR.....","....RR.............RR....","...R.................R...","..RR.................RR..","..R...................R..","..R...................R..",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.","..R...................R..","..R...................R..","..RR.................RR..","...R.................R...","....RR.............RR....",".....RRR.........RRR.....","........RRRRRRRRR........","........................."],[".........................","........RRRRRRRRR........","......RR.........RR......","....RR.............RR....","...R.................R...","...R.................R...","..R...................R..","..R...................R..",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.",".R.....................R.","..R...................R..","..R...................R..","...R.................R...","...R.................R...","....RR.............RR....","......RR.........RR......","........RRRRRRRRR........","........................."],[".........................","........RRRRRRRRR........",".......RRRRRRRRRRR.......",".....RR...........RR.....","....R...............R....","...R.................R...","...R.................R...","..R...................R..",".RR...................RR.",".RR...................RR.",".RR...................RR.",".RR...................RR.",".RR...................RR.",".RR...................RR.",".RR...................RR.",".RR...................RR.",".RR...................RR.","..R...................R..","...R.................R...","...R.................R...","....R...............R....",".....RR...........RR.....",".......RRRRRRRRRRR.......","........RRRRRRRRR........","........................."],[".........................",".........................","........RRRRRRRRR........",".....RRRR.......RRRR.....","....RR.............RR....","...RR...............RR...","...R.................R...","...R.................R...","..RR.................RR..","..R...................R..","..R...................R..","..R...................R..","..R...................R..","..R...................R..","..R...................R..","..R...................R..","..RR.................RR..","...R.................R...","...R.................R...","...RR...............RR...","....RR.............RR....",".....RRRR.......RRRR.....","........RRRRRRRRR........",".........................","........................."],[".........................",".........................",".........RRRRRRR.........",".......RRRRRRRRRRR.......",".....RRR.........RRR.....","....RRR...........RRR....","....RR.............RR....","...RR...............RR...","...R.................R...","..RR.................RR..","..RR.................RR..","..RR........R........RR..","..RR.......RRR.......RR..","..RR........R........RR..","..RR.................RR..","..RR.................RR..","...R.................R...","...RR...............RR...","....RR.............RR....","....RRR...........RRR....",".....RRR.........RRR.....",".......RRRRRRRRRRR.......",".........RRRRRRR.........",".........................","........................."],[".........................",".........................",".........................",".........RRRRRRR.........","........RRRRRRRRR........","......RRRRRRRRRRRRR......",".....RRR.........RRR.....",".....RR...........RR.....","....RR.............RR....","...RRR.............RRR...","...RRR.....RRR.....RRR...","...RRR....RR.RR....RRR...","...RRR....R...R....RRR...","...RRR....RR.RR....RRR...","...RRR.....RRR.....RRR...","...RRR.............RRR...","....RR.............RR....",".....RR...........RR.....",".....RRR.........RRR.....","......RRRRRRRRRRRRR......","........RRRRRRRRR........",".........RRRRRRR.........",".........................",".........................","........................."],[".........................",".........................",".........................",".........................",".........................","..........RRRRR..........","........RRRRRRRRR........",".......RRRRRRRRRRR.......","......RRRRRRRRRRRRR......","......RRRRRRRRRRRRR......",".....RRRRRR...RRRRRR.....",".....RRRRR.....RRRRR.....",".....RRRRR.....RRRRR.....",".....RRRRR.....RRRRR.....",".....RRRRRR...RRRRRR.....","......RRRRRRRRRRRRR......","......RRRRRRRRRRRRR......",".......RRRRRRRRRRR.......","........RRRRRRRRR........","..........RRRRR..........",".........................",".........................",".........................",".........................","........................."]], LEAF=["...............GGGG...", "....GGG.......GGGGGG..", "...GGGGG.....GGGGGGG..", "..GGGGGG.....GGGGGGG..", "..GGGGGGG....GGGGGGG..", "..GGGGGGGG...GGKGGGG..", "..GGGGKGGG...GGKGGGG..", "...GGGKGGG..GGGGGGG...", "...GGGGGGGG.GGGGGGG...", "....GGGGGGG.GGGGGG....", ".....GGGGGGGGGGGG.....", ".......GGGGGGGGG......", "........GGGGGGG.......", ".........GGGGG........", "..........GGG........."];
+const N=25, C=12;
+let cur=0, st={};
+try{st=JSON.parse(localStorage.getItem('applin_st')||'{}')}catch(e){}
+st.marks=st.marks||{}; st.done=st.done||{};
+if(st.dh==null)st.dh=false; if(st.q==null)st.q=3; if(st.fl==null)st.fl=-1;
+// interior cells per layer: empty cells not reachable from the edge
+const INT=B.map(L=>{const out=new Set(),seen=new Set(),q=[];
+ for(let i=0;i<N;i++)for(const [r,c] of [[0,i],[N-1,i],[i,0],[i,N-1]])if(L[r][c]=='.'&&!seen.has(r*N+c)){seen.add(r*N+c);q.push([r,c])}
+ while(q.length){const [r,c]=q.pop();for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){const R=r+dr,Cc=c+dc;if(R<0||Cc<0||R>=N||Cc>=N)continue;const k=R*N+Cc;if(!seen.has(k)&&L[R][Cc]=='.'){seen.add(k);q.push([R,Cc])}}}
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(L[r][c]=='.'&&!seen.has(r*N+c))out.add(r*N+c);return out});
+function isCut(r,c){if(!st.dh)return false;const q=st.q;const top=r<C,bot=r>C,lef=c<C,rig=c>C;return (q==0&&top&&lef)||(q==1&&top&&rig)||(q==2&&bot&&lef)||(q==3&&bot&&rig)}
+function eff(l,r,c){if(isCut(r,c))return '.';const ch=B[l][r][c];if(ch!='.')return ch;if(st.dh&&st.fl==l&&INT[l].has(r*N+c))return 'F';return '.'}
+function totals(){let R=0,O=0,F=0;for(let l=0;l<B.length;l++)for(let r=0;r<N;r++)for(let c=0;c<N;c++){const e=eff(l,r,c);if(e=='R')R++;else if(e=='O')O++;else if(e=='F')F++}
+ document.getElementById('tR').textContent=R;document.getElementById('tO').textContent=O;document.getElementById('tF').textContent=F;
+ document.getElementById('trF').hidden=!F;document.getElementById('tT').textContent=T(`果身合计 ${R+O} 块`+(F?`，楼板另加 ${F} 块`:'')+(st.dh?'（娃娃屋版）。':'。'),`Body total: ${R+O} blocks`+(F?`, plus ${F} for the floor`:'')+(st.dh?' (dollhouse). ':'. '))}
+function save(){try{localStorage.setItem('applin_st',JSON.stringify(st))}catch(e){}}
+const g=document.getElementById('g');
+g.style.gridTemplateColumns=`repeat(${N},1fr)`;
+const cells=[];
+for(let r=0;r<N;r++)for(let c=0;c<N;c++){const d=document.createElement('div');d.className='c';d.dataset.k=r*N+c;
+ if(c%5==0&&c)d.classList.add('v5'); if(r%5==0&&r)d.classList.add('h5');
+ d.onclick=()=>tap(r,c);g.appendChild(d);cells.push(d)}
+function tap(r,c){const ch=eff(cur,r,c);if(ch=='.')return;const m=st.marks[cur]=st.marks[cur]||{};const k=r*N+c;if(m[k])delete m[k];else m[k]=1;save();draw()}
 function draw(){
- const L=B()[cur],below=cur>0?B()[cur-1]:null,m=st.marks[cur]||{},gh=document.getElementById('gh').checked,hid=document.getElementById('hid').checked;
- const cnt={};let tot=0,dn=0;
- cells.forEach((d,i)=>{const r=Math.floor(i/N),c=i%N,ch=L[r][c],e=eff(cur,r,c);
-  d.className='c'+(c%5==0&&c?' v5':'')+(r%5==0&&r?' h5':'');d.style.background='';d.style.opacity='';d.style.boxShadow='';
-  if(e=='_'){d.classList.add('door')}
-  else if(e!='.'){cnt[e]=(cnt[e]||0)+1;tot++;if(m[i]){dn++;if(hid){return}d.classList.add('done')}d.style.background=col(e);if(light(col(e)))d.style.boxShadow='inset 0 0 0 1px #b8b7b0'}
-  else if(ch!='.'&&ch!='_'){d.style.background=col(ch);d.style.opacity='.16'}
-  else if(gh&&below&&below[r][c]!='.'&&below[r][c]!='_'&&eff(cur-1,r,c)!='.')d.classList.add('ghost');
-  else if(r==C||c==C)d.classList.add('ctr')});
- document.getElementById('ln').textContent=cur+1;document.getElementById('lt').textContent=NL();
- document.getElementById('lhint').textContent=st.done[cur]?T('已完成','Done'):(dn?T(`已放 ${dn}/${tot}`,`Placed ${dn}/${tot}`):'');
- const P=MODELS[M].pal;
- document.getElementById('cnt').innerHTML=Object.keys(P).filter(k=>cnt[k]).map(k=>`<span><i class="sw" style="background:${P[k][0]}"></i>${LANG=='en'?P[k][2]:P[k][1]} ${cnt[k]}</span>`).join('')+`<span>${T('共','Total')} ${tot}</span>`;
+ const L=B[cur], below=cur>0?B[cur-1]:null, m=st.marks[cur]||{};
+ const gh=document.getElementById('gh').checked, hid=document.getElementById('hid').checked;
+ let o=0,rd=0,fl=0,dn=0;
+ cells.forEach((d,i)=>{const r=Math.floor(i/N),c=i%N,ch=L[r][c];
+  d.className='c'+(c%5==0&&c?' v5':'')+(r%5==0&&r?' h5':'');
+  const e=eff(cur,r,c);
+  if(e!='.'){d.classList.add(e);if(e=='O')o++;else if(e=='F')fl++;else rd++;if(m[i]){dn++;d.classList.add('done');if(hid)d.className='c'}}
+  else if(ch!='.'&&isCut(r,c)){d.classList.add('cut'+ch)}
+  else{if(gh&&below&&below[r][c]!='.')d.classList.add('ghost');else if(r==C||c==C)d.classList.add('ctr')}
+ });
+ document.getElementById('ln').textContent=cur+1;
+ document.getElementById('lhint').textContent=st.done[cur]?T('已完成','Done'):(dn?T(`已放 ${dn}/${o+rd+fl}`,`Placed ${dn}/${o+rd+fl}`):'');
+ document.getElementById('cnt').innerHTML=(rd?`<span><i class="sw" style="background:var(--R)"></i>${T('红','Red')} ${rd}</span>`:'')+(o?`<span><i class="sw" style="background:var(--O)"></i>${T('橙','Orange')} ${o}</span>`:'')+(fl?`<span><i class="sw" style="background:#d9c7a3"></i>${T('楼板','Floor')} ${fl}</span>`:'')+`<span>${T('共','Total')} ${o+rd+fl}</span>`;
  document.getElementById('fin').textContent=st.done[cur]?T('取消完成','Undo done'):T('本层完成 ✓','Layer done ✓');
  const nd=Object.keys(st.done).filter(k=>st.done[k]).length;
- document.getElementById('pp').textContent=T(`${nd}/${NL()} 层`,`${nd}/${NL()} layers`);document.getElementById('pb').style.width=(nd/NL()*100)+'%';
- document.getElementById('dots').innerHTML=B().map((_,i)=>`<span data-i="${i}" class="${st.done[i]?'d':''} ${i==cur?'cur':''}">${i+1}</span>`).join('');
- st.cur=cur;save();mats();
+ document.getElementById('pp').textContent=T(`${nd}/21 层`,`${nd}/21 layers`);document.getElementById('pb').style.width=(nd/21*100)+'%';
+ document.getElementById('dots').innerHTML=B.map((_,i)=>`<span data-i="${i}" class="${st.done[i]?'d':''} ${i==cur?'cur':''}">${i+1}</span>`).join('');
+ try{localStorage.setItem('applin_cur',cur)}catch(e){}
+ totals();
 }
-function mats(){const P=MODELS[M].pal,cnt={};let tot=0;
- B().forEach((L,z)=>{for(let r=0;r<N;r++)for(let c=0;c<N;c++){const e=eff(z,r,c);if(e!='.'&&e!='_'){cnt[e]=(cnt[e]||0)+1;tot++}}});
- document.getElementById('mt').innerHTML=Object.keys(P).filter(k=>k!='_').map(k=>`<tr><td><i class="sw" style="background:${P[k][0]}"></i>${LANG=='en'?P[k][2]:P[k][1]}</td><td class="n">${cnt[k]||0}</td></tr>`).join('');
- document.getElementById('mtot').textContent=T(`合计 ${tot} 块`+(st.dh?'（娃娃屋版）':''),`Total ${tot} blocks`+(st.dh?' (dollhouse)':''));}
-// 3D preview
-const cv=document.getElementById('cv'),cx=cv.getContext('2d');
-function shade(hex,f){const n=parseInt(hex.slice(1),16);return `rgb(${Math.min(255,((n>>16)&255)*f)|0},${Math.min(255,((n>>8)&255)*f)|0},${Math.min(255,(n&255)*f)|0})`}
-function render(){const D=B(),Z=D.length,P=MODELS[M].pal;cx.fillStyle='#eceae4';cx.fillRect(0,0,cv.width,cv.height);
- if(flat){// front elevation looking from +y after rotation
-  const grid={};let z0=1e9,z1=-1,x0=1e9,x1=-1;
-  for(let z=0;z<Z;z++)for(let r=0;r<N;r++)for(let c=0;c<N;c++){const e=eff(z,r,c);if(e=='.'||e=='_')continue;let x=c,y=r;for(let k=0;k<rot;k++){const t=x;x=N-1-y;y=t}
-   const k=z*N+x;if(!grid[k]||grid[k][0]<y)grid[k]=[y,e];z0=Math.min(z0,z);z1=Math.max(z1,z);x0=Math.min(x0,x);x1=Math.max(x1,x)}
-  const s=Math.min((cv.width-40)/(x1-x0+1),(cv.height-40)/(z1-z0+1)),ox=(cv.width-(x1-x0+1)*s)/2,oy=(cv.height+(z1-z0+1)*s)/2;
-  for(const k in grid){const z=Math.floor(k/N),x=k%N,[y,e]=grid[k];cx.fillStyle=shade(P[e][0],0.55+0.45*y/(N-1));cx.fillRect(ox+(x-x0)*s,oy-(z-z0+1)*s,s-1,s-1)}
-  return}
- let s=1,ox=0;
- const pts=[];for(let z=0;z<Z;z++)for(let r=0;r<N;r++)for(let c=0;c<N;c++){const e=eff(z,r,c);if(e=='.'||e=='_')continue;
-  let x=c,y=r;for(let k=0;k<rot;k++){const t=x;x=N-1-y;y=t}pts.push([x,y,z,e])}
- pts.sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2]));
- let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
- for(const [x,y,z] of pts){for(const [a,b,cc] of [[x,y+1,z],[x+1,y,z],[x,y,z+1],[x+1,y+1,z]]){const X=(a-b)*0.87,Y=(a+b)*0.5-cc;minX=Math.min(minX,X);maxX=Math.max(maxX,X);minY=Math.min(minY,Y);maxY=Math.max(maxY,Y)}}
- s=Math.min((cv.width-40)/(maxX-minX),(cv.height-40)/(maxY-minY));
- const offX=(cv.width-(maxX-minX)*s)/2-minX*s,offY=(cv.height-(maxY-minY)*s)/2-minY*s;
- const p=(x,y,z)=>[offX+(x-y)*s*0.87,offY+((x+y)*0.5-z)*s];
- for(const [x,y,z,e] of pts){const h=P[e][0];
-  const poly=(a,f)=>{cx.beginPath();cx.moveTo(...a[0]);for(let i=1;i<4;i++)cx.lineTo(...a[i]);cx.closePath();cx.fillStyle=shade(h,f);cx.fill()};
-  poly([p(x,y,z+1),p(x+1,y,z+1),p(x+1,y+1,z+1),p(x,y+1,z+1)],1.08);
-  poly([p(x,y+1,z+1),p(x+1,y+1,z+1),p(x+1,y+1,z),p(x,y+1,z)],0.8);
-  poly([p(x+1,y,z+1),p(x+1,y+1,z+1),p(x+1,y+1,z),p(x+1,y,z)],0.62)}}
-function lists(){const m=MODELS[M];document.getElementById('introL').innerHTML=(LANG=='en'?m.intro_en:m.intro_zh).map(t=>`<li>${t}</li>`).join('');
- document.getElementById('decoL').innerHTML=(LANG=='en'?m.deco_en:m.deco_zh).map(t=>`<li>${t}</li>`).join('');
- document.getElementById('msub').textContent=LANG=='en'?m.sub[1]:m.sub[0];
- document.querySelectorAll('.models a').forEach(a=>{const mm=MODELS[a.dataset.m];a.textContent=LANG=='en'?mm.name[1]:mm.name[0];a.classList.toggle('on',a.dataset.m==M)});
- document.getElementById('flatBtn').textContent=flat?T('立体','3D'):T('正面','Front');document.getElementById('cutBtn').textContent=st.dh?T('看完整版','Full view'):T('看娃娃屋版','Dollhouse view');
- document.documentElement.lang=LANG=='en'?'en':'zh-CN';document.getElementById('lang').textContent=LANG=='en'?'中文':'EN';
- document.title=(LANG=='en'?m.name[1]+' · Build Guide':m.name[0]+' · 建造教程')}
-function syncCtl(){document.getElementById('dh').checked=st.dh;document.getElementById('dhopt').hidden=!st.dh;document.querySelectorAll('#quad button').forEach(b=>b.classList.toggle('on',+b.dataset.q==st.q))}
-function all(){lists();syncCtl();draw();render()}
-function setModel(m){if(!MODELS[m])m='pumpkin';M=m;st=load();cur=Math.min(st.cur,NL()-1);rot=0;all()}
-document.getElementById('dh').onchange=e=>{st.dh=e.target.checked;save();all()};
-document.getElementById('cutBtn').onclick=()=>{st.dh=!st.dh;save();all()};
-document.getElementById('quad').onclick=e=>{const b=e.target.closest('button');if(b){st.q=+b.dataset.q;save();all()}};
-document.getElementById('flatBtn').onclick=()=>{flat=!flat;lists();render()};
-document.getElementById('rotL').onclick=()=>{rot=(rot+3)%4;render()};document.getElementById('rotR').onclick=()=>{rot=(rot+1)%4;render()};
-document.getElementById('gh').onchange=draw;document.getElementById('hid').onchange=draw;
-document.getElementById('prev').onclick=()=>{if(cur>0){cur--;draw()}};document.getElementById('next').onclick=()=>{if(cur<NL()-1){cur++;draw()}};
 document.getElementById('dots').onclick=e=>{const i=e.target.dataset.i;if(i!=null){cur=+i;draw()}};
-document.getElementById('fin').onclick=()=>{st.done[cur]=!st.done[cur];save();if(st.done[cur]&&cur<NL()-1)cur++;draw()};
+document.getElementById('prev').onclick=()=>{if(cur>0){cur--;draw()}};
+document.getElementById('next').onclick=()=>{if(cur<20){cur++;draw()}};
+document.getElementById('gh').onchange=draw;document.getElementById('hid').onchange=draw;
+document.getElementById('fin').onclick=()=>{st.done[cur]=!st.done[cur];save();if(st.done[cur]&&cur<20)cur++;draw()};
 document.getElementById('clr').onclick=()=>{delete st.marks[cur];save();draw()};
-document.getElementById('lang').onclick=()=>{LANG=LANG=='en'?'zh':'en';try{localStorage.setItem('fest_lang',LANG)}catch(e){};all()};
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));['intro','body','mat'].forEach(id=>document.getElementById(id).hidden=id!=b.dataset.t)});
-setModel('pumpkin');
+const dhEl=document.getElementById('dh'),flEl=document.getElementById('fl');
+function buildFl(){flEl.innerHTML='<option value="-1">'+T('不加','None')+'</option>'+B.map((_,i)=>INT[i].size?`<option value="${i}">${T(`第 ${i+1} 层`,`Layer ${i+1}`)}</option>`:'').join('');flEl.value=st.fl}
+buildFl();
+function syncCtl(){dhEl.checked=st.dh;document.getElementById('dhopt').hidden=!st.dh;flEl.value=st.fl;document.querySelectorAll('#quad button').forEach(b=>b.classList.toggle('on',+b.dataset.q==st.q))}
+dhEl.onchange=()=>{st.dh=dhEl.checked;save();syncCtl();draw()};
+flEl.onchange=()=>{st.fl=+flEl.value;save();draw()};
+document.getElementById('quad').onclick=e=>{const q=e.target.dataset.q;if(q!=null){st.q=+q;save();syncCtl();draw()}};
+syncCtl();
+try{const c=+localStorage.getItem('applin_cur');if(c>=0&&c<21)cur=c}catch(e){}
+draw();
+// leaf
+const lg=document.getElementById('lg'),LW=LEAF[0].length,LH=LEAF.length;
+lg.style.gridTemplateColumns=`repeat(${LW},1fr)`;lg.style.aspectRatio=`${LW}/${LH}`;
+LEAF.forEach(row=>[...row].forEach(ch=>{const d=document.createElement('div');d.className='c'+(ch!='.'?' '+ch:'');lg.appendChild(d)}));
+// tabs
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b));['intro','body','leaf','mat'].forEach(id=>document.getElementById(id).hidden=id!=b.dataset.t)});
+document.getElementById('lang').onclick=()=>{LANG=LANG=='en'?'zh':'en';try{localStorage.setItem('applin_lang',LANG)}catch(e){};applyLang();buildFl();draw()};
 </script><!-- 返回主页按钮：只在单独打开这个页面时显示，在主页里打开时不显示 -->
 <a id="dz-home" href="https://daisukez665.github.io/" hidden
    style="position:fixed;left:14px;bottom:14px;z-index:9999;padding:7px 14px;border-radius:999px;background:#d9622b;color:#fff;font:600 14px/1.2 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.18)"></a>
