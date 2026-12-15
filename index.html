@@ -40,6 +40,25 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 4px;bord
 p,li{color:#3a3b40}ul{padding-left:18px;margin:6px 0}.note{font-size:13px;color:var(--mut)}
 h2{font-size:16px;margin:0 0 6px}
 html[lang=en] .zh,html[lang=en] .zh-b,html[lang=zh-CN] .en,html[lang=zh-CN] .en-b{display:none!important}
+/* 夜间模式 */
+@media (prefers-color-scheme:dark){
+:root{color-scheme:dark;--bg:#1e1e1e;--card:#2b2b2b;--line:#3d3d3d;--txt:#ededed;--mut:#ababab}
+p,li{color:#d6d6d6}
+.nav button,.btn,.dots span,.seg button{background:#3a3a3a}
+.btn.ok{background:var(--acc)}
+.tabs button.on,.btn.ok{color:#10240a}
+.seg button.on,.dots span.d{background:#2f4a25;color:#c9ecb6;border-color:#5d8a4a}
+select{background:#1e1e1e}
+.bar{background:#444}
+.grid{background:#3f3f3f}
+.c{background:#242424}.c.ctr{background:#303030}.c.ghost{background:rgba(255,255,255,.17)}
+.c.v5{box-shadow:inset 1px 0 0 #777}.c.h5{box-shadow:inset 0 1px 0 #777}.c.v5.h5{box-shadow:inset 1px 1px 0 #777}
+.c.R{background:var(--R)}.c.O{background:var(--O)}.c.G{background:var(--G)}.c.F{background:#d9c7a3}.c.K{background:#0c0c0c;outline-color:#999}
+.c.cutR{background:rgba(226,59,59,.3)}.c.cutO{background:rgba(243,154,60,.3)}
+.door{background:repeating-linear-gradient(45deg,#888 0 2px,#242424 2px 5px)!important}
+.sw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+canvas{background:#242424}
+}
 </style></head><body><div class="wrap">
 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
 <h1><span class="zh">啃果虫苹果屋 · 建造教程</span><span class="en">Applin Apple House · Build Guide</span></h1>
