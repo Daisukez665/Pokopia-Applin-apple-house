@@ -59,6 +59,7 @@ select{background:#1e1e1e}
 .sw{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 canvas{background:#242424}
 }
+.vid{position:relative;width:100%;aspect-ratio:16/9;margin-top:8px;border-radius:10px;overflow:hidden;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style><!-- 访问统计（GoatCounter）：只记页面和按钮名称，不记玩家名字、存档内容和网址参数 -->
 <script>
 window.goatcounter = { no_onload: true, allow_frame: true, path: () => location.pathname };
@@ -84,6 +85,10 @@ function track(name, title) {
 <div class="tabs"><button data-t="intro" class="on"><span class="zh">教程</span><span class="en">Guide</span></button><button data-t="body"><span class="zh">果身分层</span><span class="en">Layers</span></button><button data-t="leaf"><span class="zh">叶子</span><span class="en">Leaf</span></button><button data-t="mat"><span class="zh">材料</span><span class="en">Blocks</span></button></div>
 
 <section id="intro">
+<div class="card"><canvas id="cv" width="900" height="900" style="width:100%;display:block;border-radius:10px"></canvas>
+<div class="seg"><button id="rotL">⟲</button><button id="rotR">⟳</button><button id="flatBtn"></button><button id="cutBtn"></button></div>
+<p class="note" style="margin:6px 0 0"><span class="zh">立体预览，跟着“果身分层”页的娃娃屋设置变化。</span><span class="en">3D preview. It follows the dollhouse settings in the Layers tab.</span></p></div>
+<div class="card"><h2><span class="zh">成品视频</span><span class="en">Finished build video</span></h2><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/U8oyC4F9Lm0" title="YouTube video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="note" style="margin:6px 0 0"><span class="zh">视频链接：</span><span class="en">Video link: </span><a href="https://www.youtube.com/watch?v=U8oyC4F9Lm0" style="color:var(--acc);word-break:break-all">https://www.youtube.com/watch?v=U8oyC4F9Lm0</a></p></div>
 <div class="card zh-b"><h2>建前须知</h2><ul>
 <li>果身占地 25×25，共 21 层，从下往上一层一层搭。</li>
 <li>材料是简约地板，按图染成红、橙、黄绿、黑四种颜色。</li>
@@ -228,6 +233,7 @@ function draw(){
  document.getElementById('dots').innerHTML=B.map((_,i)=>`<span data-i="${i}" class="${st.done[i]?'d':''} ${i==cur?'cur':''}">${i+1}</span>`).join('');
  try{localStorage.setItem('applin_cur',cur)}catch(e){}
  totals();
+ if(typeof render3=='function'&&typeof LBASE!='undefined'&&cv)render3();
 }
 document.getElementById('dots').onclick=e=>{const i=e.target.dataset.i;if(i!=null){cur=+i;draw()}};
 document.getElementById('prev').onclick=()=>{if(cur>0){cur--;draw()}};
@@ -245,6 +251,34 @@ document.getElementById('quad').onclick=e=>{const q=e.target.dataset.q;if(q!=nul
 syncCtl();
 try{const c=+localStorage.getItem('applin_cur');if(c>=0&&c<21)cur=c}catch(e){}
 draw();
+// ---- 3D preview
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),rot=0,flat=false;
+var COL3={R:'#e23b3b',O:'#f39a3c',F:'#d9c7a3',G:'#8fd16a',K:'#3a3c42'};
+var LOFF=1,LBASE=19;
+function cell3(z,r,c){if(z<B.length){const e=eff(z,r,c);if(e!='.')return e}
+ const lr=LEAF.length-1-(z-LBASE),lc=c-LOFF;
+ if(r==C&&lr>=0&&lr<LEAF.length&&lc>=0&&lc<LEAF[0].length&&LEAF[lr][lc]!='.')return LEAF[lr][lc];return '.'}
+function shade(hex,f){const n=parseInt(hex.slice(1),16);return `rgb(${Math.min(255,((n>>16)&255)*f)|0},${Math.min(255,((n>>8)&255)*f)|0},${Math.min(255,(n&255)*f)|0})`}
+function render3(){const Z=LBASE+LEAF.length,dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+ cx.fillStyle=dark?'#242424':'#eceae4';cx.fillRect(0,0,cv.width,cv.height);
+ const pts=[];for(let z=0;z<Z;z++)for(let r=0;r<N;r++)for(let c=0;c<N;c++){const e=cell3(z,r,c);if(e=='.')continue;let x=c,y=r;for(let k=0;k<rot;k++){const t=x;x=N-1-y;y=t}pts.push([x,y,z,e])}
+ if(flat){const gr={};let z0=1e9,z1=-1,x0=1e9,x1=-1;
+  for(const [x,y,z,e] of pts){const k=z*N+x;if(!gr[k]||gr[k][0]<y)gr[k]=[y,e];z0=Math.min(z0,z);z1=Math.max(z1,z);x0=Math.min(x0,x);x1=Math.max(x1,x)}
+  const s=Math.min((cv.width-40)/(x1-x0+1),(cv.height-40)/(z1-z0+1)),ox=(cv.width-(x1-x0+1)*s)/2,oy=(cv.height+(z1-z0+1)*s)/2;
+  for(const k in gr){const z=Math.floor(k/N),x=k%N,[y,e]=gr[k];cx.fillStyle=shade(COL3[e],0.55+0.45*y/(N-1));cx.fillRect(ox+(x-x0)*s,oy-(z-z0+1)*s,s-1,s-1)}
+ }else{pts.sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2]));
+  let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const [x,y,z] of pts)for(const [a,b,c2] of [[x,y+1,z],[x+1,y,z],[x,y,z+1],[x+1,y+1,z]]){const X=(a-b)*.87,Y=(a+b)*.5-c2;a0=Math.min(a0,X);a1=Math.max(a1,X);b0=Math.min(b0,Y);b1=Math.max(b1,Y)}
+  const s=Math.min((cv.width-40)/(a1-a0),(cv.height-40)/(b1-b0)),ox=(cv.width-(a1-a0)*s)/2-a0*s,oy=(cv.height-(b1-b0)*s)/2-b0*s;
+  const P=(x,y,z)=>[ox+(x-y)*s*.87,oy+((x+y)*.5-z)*s];
+  for(const [x,y,z,e] of pts){const h=COL3[e],poly=(q,f)=>{cx.beginPath();cx.moveTo(...q[0]);for(let i=1;i<4;i++)cx.lineTo(...q[i]);cx.closePath();cx.fillStyle=shade(h,f);cx.fill()};
+   poly([P(x,y,z+1),P(x+1,y,z+1),P(x+1,y+1,z+1),P(x,y+1,z+1)],1.08);poly([P(x,y+1,z+1),P(x+1,y+1,z+1),P(x+1,y+1,z),P(x,y+1,z)],.8);poly([P(x+1,y,z+1),P(x+1,y+1,z+1),P(x+1,y+1,z),P(x+1,y,z)],.62)}}
+ document.getElementById('flatBtn').textContent=flat?T('立体','3D'):T('正面','Front');
+ document.getElementById('cutBtn').textContent=st.dh?T('看完整版','Full view'):T('看娃娃屋版','Dollhouse view')}
+document.getElementById('rotL').onclick=()=>{rot=(rot+3)%4;render3()};document.getElementById('rotR').onclick=()=>{rot=(rot+1)%4;render3()};
+document.getElementById('flatBtn').onclick=()=>{flat=!flat;render3()};
+document.getElementById('cutBtn').onclick=()=>{st.dh=!st.dh;save();syncCtl();draw()};
+render3();
+
 // leaf
 const lg=document.getElementById('lg'),LW=LEAF[0].length,LH=LEAF.length;
 lg.style.gridTemplateColumns=`repeat(${LW},1fr)`;lg.style.aspectRatio=`${LW}/${LH}`;
